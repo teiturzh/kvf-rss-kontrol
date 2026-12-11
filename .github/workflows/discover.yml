@@ -1,0 +1,23 @@
+name: Udvid KVF programkatalog
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Find og kontrollér RSS-feeds
+        run: python discover_feeds.py
+      - name: Download katalog og kontrolresultater
+        uses: actions/upload-artifact@v4
+        with:
+          name: kvf-udvidet-katalog
+          path: |
+            resultater_udvidet.csv
+            kandidater.csv
+            opsummering.txt
